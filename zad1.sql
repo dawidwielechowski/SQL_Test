@@ -17,4 +17,4 @@ kwotyWynagrodzenPracownika as (
 	group by id_wynagrodzenia
 )
 
-select avg(suma_skladnikow*0.8629) podstawa from kwotyWynagrodzenPracownika;
+select round(avg(suma_skladnikow*0.8629),2) podstawa from kwotyWynagrodzenPracownika;
