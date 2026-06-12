@@ -39,8 +39,9 @@ SELECT
 	sum
 	(
 		CASE 
-	        WHEN proporcjonalny = 'true' AND dni_nieobecnosci > 0 THEN (kwota / (30 - dni_nieobecnosci)) * 30
-	        ELSE kwota
+	        WHEN proporcjonalny = 'true' AND dni_nieobecnosci > 0 AND dni_nieobecnosci < 30 
+			THEN (kwota / (30.0 - dni_nieobecnosci)) * 30.0
+			ELSE kwota
 	    END
 	) as kwota_po_przeliczeniu,
 	dni_nieobecnosci
